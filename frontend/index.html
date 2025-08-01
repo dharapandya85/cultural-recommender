@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Recommender</title>
+    <style>
+        body{font-family:Arial;padding:2rem;}
+        input,button{margin:0.5rem 0;padding:0.5rem;width:300px;}
+        pre{background:#f4f4f4;padding:1rem;border-radius:8px;}
+    </style>
+</head>
+<body>
+    <h1>Cultural Recommender</h1>
+
+    <h2>Search Entity</h2>
+    <input type="text" id="searchInput" placeholder="e.g. James Taylor">
+    <button onclick="search()">Search</button>
+    <pre id="searchResult"></pre>
+
+    <h2>Recommend by Tag</h2>
+    <input type="text" id="tagInput" placeholder="e.g. music.pop">
+    <button onclick="recommend()">Get Recommendations</button>
+    <pre id="recommendResult"></pre>
+    <script>
+    async function search(){
+        const query=document.getElementById("searchInput").value;
+        const res=await fetch(`http://127.0.0.1:8000/search?query=${query}`);
+        const data=await res.json();
+        document.getElementById("searchResult").textContent=JSON.stringify(data,null,2);
+    }
+    async function recommend(){
+        const tag=document.getElementById("tagInput").value;
+        const res=await fetch(`http://127.0.0.1:8000/recommend/${tag}`);
+        const data=await res.json();
+        document.getElementById("recommendResult").textContent=JSON.stringify(data,null,2);
+    }
+    </script>
+</body>
+</html>
